@@ -244,7 +244,7 @@
       const selectBtn = document.createElement("button");
       selectBtn.type = "button";
       selectBtn.className = "service-select-btn";
-      selectBtn.textContent = "Randevu Seç →";
+      selectBtn.textContent = "Randevu Al →";
       selectBtn.addEventListener("click", function () {
         if (serviceSelect) {
           serviceSelect.value = service.name;
