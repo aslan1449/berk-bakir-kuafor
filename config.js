@@ -2,7 +2,7 @@
  * Berk Bakır Erkek Kuaförü — Site Yapılandırma Dosyası
  * ---------------------------------------------------------------------------
  * Telefon, WhatsApp, Instagram, adres, harita, çalışma saatleri,
- * hizmet listesi, fiyatlar ve galeri öğelerini tek yerden güncelleyebilirsiniz.
+ * hizmet listesi ve fiyatları tek yerden güncelleyebilirsiniz.
  * Değişiklik yaptıktan sonra dosyayı kaydedip tarayıcıyı yenilemeniz yeterlidir.
  */
 
@@ -39,16 +39,6 @@ const SITE_CONFIG = {
   workingHours: [
     { days: "Pazartesi - Cumartesi", hours: "09:00 - 21:00", isOpen: true },
     { days: "Pazar", hours: "Kapalı", isOpen: false }
-  ],
-
-  // Randevu formunda gösterilecek saat aralıkları
-  timeSlots: [
-    "09:00 - 11:00",
-    "11:00 - 13:00",
-    "13:00 - 15:00",
-    "15:00 - 17:00",
-    "17:00 - 19:00",
-    "19:00 - 21:00"
   ],
 
   // Hizmetler ve fiyatlar (sonradan buradan kolayca güncelleyebilirsiniz)
@@ -95,17 +85,5 @@ const SITE_CONFIG = {
       price: "3.000 TL",
       icon: "crown"
     }
-  ],
-
-  // Galeri öğeleri
-  // "image" alanı boş bırakılırsa koyu renk lüks yer tutucu kart gösterilir.
-  // Fotoğraf eklemek için aynı klasöre görsel koyup yolunu yazabilirsiniz (Örn: "galeri-1.jpg").
-  gallery: [
-    { title: "Klasik Fade Kesim", category: "Saç Tasarımı", image: "" },
-    { title: "Ustura Sakal Kontürü", category: "Sakal Sanatı", image: "" },
-    { title: "Modern Textured Crop", category: "İmza Stil", image: "" },
-    { title: "Sıcak Havlu & Bakım", category: "Cilt Bakımı", image: "" },
-    { title: "Damat Hazırlık Seansı", category: "VIP Paket", image: "" },
-    { title: "Executive Side Part", category: "Klasik Stil", image: "" }
   ]
 };

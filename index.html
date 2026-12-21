@@ -68,28 +68,10 @@
       <!-- Masaüstü Menü -->
       <nav class="desktop-nav" aria-label="Ana menü">
         <a href="#services" class="nav-link">Hizmetler</a>
-        <a href="#gallery" class="nav-link">Galeri</a>
         <a href="#contact" class="nav-link">İletişim</a>
-        <a href="#booking" class="btn btn-gold btn-nav">Randevu Al</a>
+        <a id="navWhatsappBtn" href="#" class="btn btn-gold btn-nav" target="_blank" rel="noopener noreferrer">Randevu Al</a>
       </nav>
-
-      <!-- Mobil Hamburger Butonu -->
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menüyü aç">
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-        <span class="menu-bar"></span>
-      </button>
     </div>
-
-    <!-- Mobil Açılır Menü -->
-    <nav class="mobile-nav" id="mobileNav" aria-label="Mobil menü" hidden>
-      <div class="container mobile-nav-inner">
-        <a href="#services" class="mobile-nav-link">Hizmetler</a>
-        <a href="#gallery" class="mobile-nav-link">Galeri</a>
-        <a href="#contact" class="mobile-nav-link">İletişim</a>
-        <a href="#booking" class="btn btn-gold btn-full">Randevu Al</a>
-      </div>
-    </nav>
   </header>
 
   <main>
@@ -157,88 +139,6 @@
         </div>
 
         <div class="services-grid" id="servicesGrid">
-          <!-- script.js tarafından config.js verileriyle doldurulur -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Akıllı WhatsApp Randevu Formu -->
-    <section id="booking" class="section section-alt">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">ONLİNE RANDEVU</span>
-          <h2 class="section-title">Akıllı WhatsApp Randevu</h2>
-          <p class="section-desc">Bilgilerinizi seçin, tek tıkla düzenli bir Türkçe mesajla doğrudan WhatsApp hattımızdan randevunuzu oluşturun.</p>
-        </div>
-
-        <div class="booking-card reveal">
-          <form id="bookingForm" class="booking-form" novalidate>
-            <div class="form-group">
-              <label for="customerName" class="form-label">Ad Soyad</label>
-              <input
-                type="text"
-                id="customerName"
-                name="customerName"
-                class="form-control"
-                placeholder="Örn: Ahmet Yılmaz"
-                autocomplete="name"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="serviceSelect" class="form-label">Hizmet Seçimi</label>
-              <select id="serviceSelect" name="service" class="form-control" required>
-                <option value="">Hizmet seçiniz...</option>
-              </select>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="bookingDate" class="form-label">Tarih / Gün</label>
-                <input
-                  type="date"
-                  id="bookingDate"
-                  name="date"
-                  class="form-control"
-                  required
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="timeSlot" class="form-label">Saat Aralığı</label>
-                <select id="timeSlot" name="timeSlot" class="form-control" required>
-                  <option value="">Saat seçiniz...</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="formFeedback" class="form-feedback" aria-live="polite" hidden></div>
-
-            <button type="submit" class="btn btn-gold btn-full">
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-              </svg>
-              <span>WhatsApp ile Randevu Al</span>
-            </button>
-
-            <p class="form-note">Randevu talebiniz onayımızla kesinleşir. Mesajınız WhatsApp üzerinde hazır olarak açılacaktır.</p>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- Galeri Bölümü -->
-    <section id="gallery" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">GALERİ</span>
-          <h2 class="section-title">İmza Çalışmalarımız</h2>
-          <p class="section-desc">Klasik zarafetten modern çizgilere stüdyomuzdan seçkin stil konseptleri.</p>
-          <p class="gallery-swipe-hint">Kaydırarak inceleyin →</p>
-        </div>
-
-        <div class="gallery-track" id="galleryGrid">
           <!-- script.js tarafından config.js verileriyle doldurulur -->
         </div>
       </div>
