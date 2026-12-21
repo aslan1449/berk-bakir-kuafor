@@ -32,7 +32,8 @@
 
   function buildWhatsAppUrl(config, message) {
     const digits = sanitizePhoneDigits(config.contact.whatsappNumber);
-    return "https://wa.me/" + digits + "?text=" + encodeURIComponent(message);
+    const trimmed = String(message || "").trim();
+    return trimmed ? "https://wa.me/" + digits + "?text=" + encodeURIComponent(trimmed) : "https://wa.me/" + digits;
   }
 
   function setText(id, value) {
@@ -72,11 +73,9 @@
     setText("contactPhoneDisplay", contact.phoneDisplay);
 
     // Doğrudan birebir WhatsApp bağlantıları
-    const defaultWaUrl = buildWhatsAppUrl(
-      config,
-      contact.whatsappDefaultMessage || "Merhaba, randevu almak istiyorum."
-    );
+    const defaultWaUrl = buildWhatsAppUrl(config, contact.whatsappDefaultMessage || "");
     setHref("navWhatsappBtn", defaultWaUrl);
+    setHref("mobileNavWhatsappBtn", defaultWaUrl);
     setHref("heroWhatsappBtn", defaultWaUrl);
     setHref("stickyWhatsappBtn", defaultWaUrl);
     setHref("contactWhatsappLink", defaultWaUrl);
@@ -205,11 +204,9 @@
       durationText.textContent = service.duration || "Esnek süre";
       duration.appendChild(durationText);
 
-      const serviceWaMessage =
-        "Merhaba " + fullBrandName + ", " + service.name + " için randevu almak istiyorum. Uygun saatlerinizi paylaşabilir misiniz?";
       const selectBtn = document.createElement("a");
       selectBtn.className = "service-select-btn";
-      selectBtn.href = buildWhatsAppUrl(config, serviceWaMessage);
+      selectBtn.href = buildWhatsAppUrl(config, (config.contact && config.contact.whatsappDefaultMessage) || "");
       selectBtn.target = "_blank";
       selectBtn.rel = "noopener noreferrer";
       selectBtn.textContent = "Randevu Al →";
@@ -227,6 +224,54 @@
 
   function setupNavigation() {
     const header = document.getElementById("siteHeader");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileNav = document.getElementById("mobileNav");
+
+    function setMenuOpen(open) {
+      if (!menuToggle || !mobileNav) {
+        return;
+      }
+      menuToggle.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      mobileNav.hidden = !open;
+    }
+
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener("click", function () {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        setMenuOpen(!isOpen);
+      });
+
+      mobileNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (
+          header &&
+          !header.contains(event.target) &&
+          menuToggle.getAttribute("aria-expanded") === "true"
+        ) {
+          setMenuOpen(false);
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 768) {
+          setMenuOpen(false);
+        }
+      });
+    }
+
     if (header) {
       const onScroll = function () {
         header.classList.toggle("is-scrolled", window.scrollY > 24);

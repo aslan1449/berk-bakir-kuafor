@@ -23,7 +23,8 @@ const SITE_CONFIG = {
     // WhatsApp numarası: yalnızca rakam, ülke kodu ile (ör. 905XXXXXXXXX)
     whatsappNumber: "905550000000",
     // Doğrudan WhatsApp butonlarına tıklandığında gidecek varsayılan mesaj
-    whatsappDefaultMessage: "Merhaba Berk Bakır Erkek Kuaförü, randevu almak istiyorum.",
+    // Boş bırakılırsa WhatsApp mesaj kutusu boş açılır
+    whatsappDefaultMessage: "",
     // Instagram kullanıcı adı ve profil bağlantısı
     instagramHandle: "@berkbakirkuafor_demo",
     instagramUrl: "https://www.instagram.com/berkbakirkuafor_demo/",

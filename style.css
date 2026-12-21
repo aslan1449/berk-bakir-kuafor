@@ -191,7 +191,7 @@ ul {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 12px;
 }
 
@@ -222,6 +222,92 @@ ul {
 
 .desktop-nav {
   display: none;
+}
+
+/* Mobil Hamburger Butonu (>= 48x48 dokunmatik alan) */
+.menu-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-gold);
+  background-color: rgba(22, 22, 24, 0.85);
+  flex-shrink: 0;
+  transition: border-color var(--transition), background-color var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu-toggle:hover {
+  border-color: var(--gold-primary);
+}
+
+.menu-bar {
+  display: block;
+  width: 20px;
+  height: 1.8px;
+  background-color: var(--gold-primary);
+  border-radius: 2px;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.menu-toggle.is-open .menu-bar:nth-child(1) {
+  transform: translateY(6.8px) rotate(45deg);
+}
+
+.menu-toggle.is-open .menu-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open .menu-bar:nth-child(3) {
+  transform: translateY(-6.8px) rotate(-45deg);
+}
+
+/* Mobil Açılır Menü */
+.mobile-nav {
+  background-color: rgba(11, 11, 12, 0.98);
+  border-bottom: 1px solid var(--border-gold);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  padding-bottom: 20px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+  background-color: var(--bg-card);
+  border-color: var(--border-gold);
+  color: var(--gold-soft);
+}
+
+.mobile-nav-inner .btn {
+  margin-top: 8px;
 }
 
 /* ==========================================================================
@@ -966,12 +1052,10 @@ ul {
     padding-bottom: 0;
   }
 
-  .header-inner {
-    justify-content: space-between;
-  }
-
-  /* Mobildeki sabit alt barı gizle */
-  .mobile-bottom-bar {
+  /* Mobildeki sabit alt bar ve hamburger menüyü gizle */
+  .mobile-bottom-bar,
+  .menu-toggle,
+  .mobile-nav {
     display: none !important;
   }
 
